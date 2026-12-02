@@ -56,8 +56,6 @@ proxy-on() {
   echo "Proxy enabled (${PROXY_HOST}:${PROXY_HTTP_PORT})"
 }
 
-proxy-on
-
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting uv ruff)
 
 source $ZSH/oh-my-zsh.sh
