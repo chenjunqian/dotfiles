@@ -134,12 +134,14 @@ The `uv` and `ruff` Oh My Zsh plugins in `.zshrc` add its aliases/completions.
 - **Configuration File**: `.pi/agent/settings.json` (symlinked to `~/.pi/agent/settings.json`)
 - **Default Model**: Not pinned in settings; the `restore-last-session` extension carries the model and thinking level over from the latest session (Pi auto-selects on the first-ever session)
 - **Theme**: Custom `gruvbox` dark theme (`.pi/agent/themes/gruvbox.json`, symlinked to `~/.pi/agent/themes`), matching the tmux gruvbox theme
-- **Packages**: `npm:pi-web-access` (web search, URL/PDF/YouTube/GitHub fetching). Works keyless via Exa MCP; optional API keys go in `~/.pi/agent/web-search.json`
+- **Packages**: declared in `settings.json` `packages` and installed by `quick_setup.sh` via `pi update --extensions`:
+  - `npm:pi-web-access` — web search, URL/PDF/YouTube/GitHub fetching. Works keyless via Exa MCP; optional API keys go in `~/.pi/agent/web-search.json`
+  - `npm:@pi-archimedes/session-name` — auto-generates a session name after the first exchange
+  - `git:github.com/chenjunqian/pi-deepseek-cost-cny@v0.1.0` — replaces Pi's built-in footer while a native `deepseek` model is active, pricing the session in CNY from DeepSeek's official price table (peak/off-peak aware, refreshed daily, cached in `~/.pi/agent/deepseek-cost-rates.json`), adds `/ds-rates`, and reads the optional `deepseekCostCny` settings block. Maintained as its own public repo, **not vendored here**; to upgrade, `pi install git:github.com/chenjunqian/pi-deepseek-cost-cny@vX.Y.Z` (git refs are pinned) and restart Pi
 - **Extensions**: (symlinked to `~/.pi/agent/extensions`)
   - `restore-last-session.ts` — new sessions inherit the model and thinking level of the latest previous session; falls back to scanning session history when the project has no record
   - `notify-on-done.ts` — notifies when a run settles (`agent_settled`) and Pi is waiting for input. Backend chosen automatically: OSC 777/99 terminal notification (wrapped in a tmux DCS passthrough inside tmux), `notify-send` desktop notification, or BEL. Override with `PI_NOTIFY_BACKEND=auto|terminal|desktop|bell|off` and suppress short runs with `PI_NOTIFY_MIN_MS` (e.g. `5000`)
   - `image-payload-guard.ts` — shrinks large tool-result images on ingest and non-destructively dedupes/downgrades older images in the context so image-heavy sessions avoid 413 payload errors. Disable with `PI_IMG_GUARD_OFF=1`; size/quality knobs are `PI_IMG_*` env vars
-  - `pi-deepseek-cost-cny/` — package-style extension (auto-discovered via its `package.json` `pi.extensions` manifest) that replaces Pi's built-in footer while a native `deepseek` model is active, pricing the session in CNY from DeepSeek's official price table (peak/off-peak aware, refreshed daily). Adds `/ds-rates`, caches the table in `~/.pi/agent/deepseek-cost-rates.json`, and reads the optional `deepseekCostCny` settings block. It is *not* listed under `packages` in `settings.json` — dropping the directory into `extensions/` is enough
 
 `quick_setup.sh` runs `pi update --extensions` after linking to (re)install declared packages.
 
@@ -302,7 +304,6 @@ dotfiles/
 │       ├── extensions/
 │       │   ├── image-payload-guard.ts   # Compress/dedupe image payloads
 │       │   ├── notify-on-done.ts        # Notify when a run settles
-│       │   ├── pi-deepseek-cost-cny/    # CNY DeepSeek footer (package-style)
 │       │   └── restore-last-session.ts  # Carry over model/thinking to new sessions
 │       └── themes/
 │           └── gruvbox.json     # Pi gruvbox theme
