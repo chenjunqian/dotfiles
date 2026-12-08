@@ -1,0 +1,35 @@
+{
+  "name": "pi-deepseek-cost-cny",
+  "version": "0.1.0",
+  "description": "DeepSeek session cost in the pi footer, priced in CNY from the official DeepSeek price list (auto-refreshed daily)",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi",
+    "deepseek",
+    "cost",
+    "cny"
+  ],
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test",
+    "check-rates": "node scripts/check-rates.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "latest",
+    "typescript": "^5.5.0"
+  },
+  "license": "MIT"
+}

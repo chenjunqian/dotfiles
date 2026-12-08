@@ -138,6 +138,8 @@ The `uv` and `ruff` Oh My Zsh plugins in `.zshrc` add its aliases/completions.
 - **Extensions**: (symlinked to `~/.pi/agent/extensions`)
   - `restore-last-session.ts` — new sessions inherit the model and thinking level of the latest previous session; falls back to scanning session history when the project has no record
   - `notify-on-done.ts` — notifies when a run settles (`agent_settled`) and Pi is waiting for input. Backend chosen automatically: OSC 777/99 terminal notification (wrapped in a tmux DCS passthrough inside tmux), `notify-send` desktop notification, or BEL. Override with `PI_NOTIFY_BACKEND=auto|terminal|desktop|bell|off` and suppress short runs with `PI_NOTIFY_MIN_MS` (e.g. `5000`)
+  - `image-payload-guard.ts` — shrinks large tool-result images on ingest and non-destructively dedupes/downgrades older images in the context so image-heavy sessions avoid 413 payload errors. Disable with `PI_IMG_GUARD_OFF=1`; size/quality knobs are `PI_IMG_*` env vars
+  - `pi-deepseek-cost-cny/` — package-style extension (auto-discovered via its `package.json` `pi.extensions` manifest) that replaces Pi's built-in footer while a native `deepseek` model is active, pricing the session in CNY from DeepSeek's official price table (peak/off-peak aware, refreshed daily). Adds `/ds-rates`, caches the table in `~/.pi/agent/deepseek-cost-rates.json`, and reads the optional `deepseekCostCny` settings block. It is *not* listed under `packages` in `settings.json` — dropping the directory into `extensions/` is enough
 
 `quick_setup.sh` runs `pi update --extensions` after linking to (re)install declared packages.
 
@@ -298,7 +300,9 @@ dotfiles/
 │   └── agent/
 │       ├── settings.json        # Pi coding agent configuration
 │       ├── extensions/
+│       │   ├── image-payload-guard.ts   # Compress/dedupe image payloads
 │       │   ├── notify-on-done.ts        # Notify when a run settles
+│       │   ├── pi-deepseek-cost-cny/    # CNY DeepSeek footer (package-style)
 │       │   └── restore-last-session.ts  # Carry over model/thinking to new sessions
 │       └── themes/
 │           └── gruvbox.json     # Pi gruvbox theme
