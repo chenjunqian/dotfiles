@@ -5,8 +5,8 @@
 vim.opt.relativenumber = false
 vim.g.autoformat = false
 vim.g.ai_cmp = false
-vim.opt.autoread = true
-vim.opt.wrap = true          -- Enable soft wrap
-vim.opt.linebreak = true     -- Don't break words in the middle
-vim.opt.breakindent = true   -- Wrapped lines retain indentation
+-- 'autoread' is on by default (and in Nvim 0.13 driven by filesystem watchers),
+-- so no need to set it here.
+vim.opt.wrap = true          -- Enable soft wrap (LazyVim disables it by default)
+vim.opt.breakindent = true   -- Wrapped lines retain indentation ('linebreak' is already a LazyVim default)
 -- vim.g.transparent_enabled = true

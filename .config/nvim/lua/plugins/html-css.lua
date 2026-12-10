@@ -5,7 +5,8 @@ return {
       vim.list_extend(opts.ensure_installed, {
         "css",
         "scss",
-        "less",
+        -- "less": no longer provided by nvim-treesitter (main); asking for it only logs
+        -- "skipping unsupported language: less" at startup
       })
     end,
   },

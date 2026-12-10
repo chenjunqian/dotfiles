@@ -51,9 +51,12 @@ require("lazy").setup({
         -- "matchparen",
         -- "netrwPlugin",
         "tarPlugin",
-        "tohtml",
+        -- "tohtml",
         "tutor",
-        "zipPlugin",
+        -- Nvim 0.13 rewrote the archive browser as the "zip" plugin
+        -- ("zipPlugin" no longer exists). Drop this entry to keep the new
+        -- read-only archive browser instead.
+        "zip",
       },
     },
   },
